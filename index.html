@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitfix | Hamming code lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="codec.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><strong><i>01</i> Bitfix</strong><span>Digital logic lab</span></header>
+<main>
+<div class="tag">HAMMING (7,4) &nbsp; / &nbsp; EVEN PARITY</div>
+<h1>Find the flipped bit.</h1>
+<p>Send four bits through a noisy channel and see how three parity bits protect them.</p>
+<section>
+<div class="line"><h2>01 &nbsp; Input data</h2><button id="reset">Reset demo</button></div>
+<div id="input" class="row"></div>
+<p>Click a digit to change the message.</p>
+<hr>
+<div class="line"><h2>02 &nbsp; Received word</h2><button id="clear">Clear error</button></div>
+<div class="row" id="channel"></div>
+<p>Flip one bit above. Choosing another moves the error.</p>
+<div class="legend"><span>Data</span><span>Parity</span><span>Flipped</span></div>
+</section>
+<div class="grid">
+<section><h2>03 &nbsp; Parity checks</h2><div id="results"></div>
+<p>Each row lists the positions checked. An odd number of ones means failure.</p></section>
+<section class="dark" aria-live="polite"><h2>04 &nbsp; Recovery</h2>
+<div id="status"></div><div id="math"></div>
+<hr><div class="line">Corrected word <b id="fixed"></b></div>
+<div class="line">Decoded data <b id="output"></b></div></section>
+</div>
+<details><summary>Why does this work?</summary>
+<p>Number the positions from 1 to 7 in binary. P1 checks positions whose last binary digit is 1. P2 checks the middle digit and P4 checks the first. Reading failures as 1 and passes as 0 in P4, P2, P1 order gives the error position.</p>
+<p>For example, if P4 and P1 fail, the syndrome is 101 in binary, or 5. Flip position 5 back and read positions 3, 5, 6 and 7. This assumes at most one error. Two errors can cause a wrong correction.</p></details>
+</main></body></html>
